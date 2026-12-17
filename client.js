@@ -48,6 +48,7 @@ window.__ModuleLoader__.load({
       guideIntro: 'Everything below is scoped to this DSH instance and this workspace.',
       dshAddress: 'DSH address',
       dshAddressHint: 'Use this value as the server address in the browser extension.',
+      reachability: 'If DSH runs on another machine, replace 127.0.0.1 with an address that machine can reach (tunnel, reverse proxy or LAN).',
       token: 'Token',
       tokenHint: 'Leave empty if the plugin has no token configured.',
       tokenNone: 'No token configured',
@@ -58,7 +59,8 @@ window.__ModuleLoader__.load({
         'From a shell, install the bundle into a DSH profile. Replace the profile name if you do not use "web".',
       installExtension: '2. Install the browser extension',
       installExtensionHint:
-        'Download the zip from GitHub Releases, unzip it, open chrome://extensions, enable Developer mode and choose "Load unpacked".',
+        'Download the zip, unzip it, open chrome://extensions, enable Developer mode and choose "Load unpacked".',
+      downloadExtension: 'Download extension zip',
       configureExtension: '3. Connect the extension',
       configureExtensionHint:
         'Open the extension popup. Set the DSH address and token above, press Load, choose this workspace, then Save. Reload the page you want to annotate; the ✎ button appears in the corner.',
@@ -229,7 +231,8 @@ window.__ModuleLoader__.load({
       }
 
       const origin = typeof window !== 'undefined' ? window.location.origin : ''
-      const installCommand = `dsh plugin --profile <profile> add github:mihaiseo/dsh-addnotate-som`
+      const installCommand = `dsh plugin --profile <profile> add github:mihaiseo/dsh-addnotate-som#v${config.version || '1.1.1'}`
+      const zipUrl = `https://github.com/mihaiseo/dsh-addnotate-som/releases/download/v${config.version || '1.1.1'}/dsh-addnotate-som-chrome-${config.version || '1.1.1'}.zip`
       const embed = `<script src="${origin}/dsh-addnotate-som/overlay.js"\n        data-workspace="${workspace || '/path/to/workspace'}"\n        data-token="${config.token || '<token>'}" defer></script>`
 
       return h(
@@ -393,6 +396,7 @@ window.__ModuleLoader__.load({
             ),
           ),
           h('p', { className: 'dsha-muted' }, t('dshAddressHint')),
+          h('p', { className: 'dsha-muted' }, t('reachability')),
           h('p', { className: 'dsha-muted' }, t('tokenHint')),
           h('h3', null, t('installPlugin')),
           h('p', null, t('installPluginHint')),
@@ -405,9 +409,10 @@ window.__ModuleLoader__.load({
           h('h3', null, t('installExtension')),
           h('p', null, t('installExtensionHint')),
           h(
-            'a',
-            { className: 'dsha-link', href: 'https://github.com/mihaiseo/dsh-addnotate-som/releases/latest', target: '_blank', rel: 'noreferrer' },
-            t('openGithub'),
+            'div',
+            { className: 'dsha-row' },
+            h('a', { className: 'dsha-link', href: zipUrl, target: '_blank', rel: 'noreferrer', download: '' }, t('downloadExtension')),
+            h('a', { className: 'dsha-link', href: 'https://github.com/mihaiseo/dsh-addnotate-som/releases/latest', target: '_blank', rel: 'noreferrer' }, t('openGithub')),
           ),
           h('h3', null, t('configureExtension')),
           h('p', null, t('configureExtensionHint')),

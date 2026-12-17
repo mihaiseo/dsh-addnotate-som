@@ -1,6 +1,6 @@
 {
   "name": "dsh-addnotate-som",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "UI annotations for DeepSeek Harness workspaces: a floating annotate overlay for your web app, a workspace-scoped collector and an agent tool that reads and resolves the notes.",
   "keywords": [
     "dsh",
