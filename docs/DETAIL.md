@@ -8,6 +8,7 @@ Annotate UI elements in a web app and deliver the notes to the DSH workspace the
 - Collects notes per workspace into `<workspace>/.dsh/annotations/queue.json`, and regenerates `ANNOTATIONS.md` on every write.
 - Exposes an `annotations` agent tool (`list` / `update` / `delete`) so the agent reads the notes and marks each one `working` or `done` with a short resolution.
 - Adds a system-prompt section so the agent checks the queue when the user says they sent a note.
+- Adds an **Annotations** page in DSH Settings: it lists the workspaces, shows the notes for the selected one, changes status, writes a resolution and deletes a note. The page also carries the install guide, the current DSH address and the configured token.
 
 ## Using the overlay
 
@@ -18,7 +19,7 @@ Either paste one script tag into the app you are working on:
         data-workspace="/absolute/path/of/your/project" defer></script>
 ```
 
-or install the Chrome extension from the repository and choose the DSH server, token (if set) and workspace in its popup.
+or install the Chrome extension from the repository and choose the DSH address, token (if set) and workspace in its popup.
 
 The overlay lets you click an element, drag a region, or write a free note; each note captures the selector, component chain, computed styles and position.
 
@@ -26,7 +27,7 @@ The overlay lets you click an element, drag a region, or write a free note; each
 
 | Key | Default | Meaning |
 |---|---|---|
-| `token` | empty | Shared secret for the API (`Authorization: Bearer …` or `x-annotate-token`). Empty allows same-origin and extension requests only. `DSH_ADDNOTATE_TOKEN` overrides it. |
+| `token` | empty | Shared secret for cross-origin API requests (`Authorization: Bearer …` or `x-annotate-token`). Same-origin DSH pages do not need it. Empty also allows extension requests. `DSH_ADDNOTATE_TOKEN` overrides it. |
 | `dir` | `.dsh/annotations` | Where notes are stored inside each workspace. Must stay inside the workspace. |
 
 ## Limitations

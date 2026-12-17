@@ -44,10 +44,11 @@ export const inject = ['tools']
 const ROUTE_BASE = '/dsh-addnotate-som'
 const NOTES_PATH = `${ROUTE_BASE}/api/notes`
 const WORKSPACES_PATH = `${ROUTE_BASE}/api/workspaces`
+const CONFIG_PATH = `${ROUTE_BASE}/api/config`
 const HEALTH_PATH = `${ROUTE_BASE}/api/health`
 const OVERLAY_FILE = fileURLToPath(new URL('./overlay/overlay.js', import.meta.url))
 
-const VERSION = '1.0.0'
+const VERSION = '1.1.0'
 const MAX_BODY_BYTES = 128 * 1024
 const DEFAULT_DIR = '.dsh/annotations'
 
@@ -247,7 +248,36 @@ function readBody(req, limit = MAX_BODY_BYTES) {
   })
 }
 
+function sameOrigin(req) {
+  const host = req.headers.host
+  const origin = req.headers.origin
+  if (typeof origin === 'string' && origin !== '') {
+    try {
+      return new URL(origin).host === host
+    } catch {
+      return false
+    }
+  }
+  // A same-origin fetch does not always send an Origin header. Sec-Fetch-Site
+  // is a forbidden header that the browser sets and a page cannot forge.
+  if (str(req.headers['sec-fetch-site']).toLowerCase() === 'same-origin') return true
+  const referer = req.headers.referer
+  if (typeof referer === 'string' && referer !== '') {
+    try {
+      return new URL(referer).host === host
+    } catch {
+      return false
+    }
+  }
+  return false
+}
+
 function authorized(req, token) {
+  // The DSH settings panel and the overlay embedded in a same-origin page are
+  // first-party: they are allowed without the cross-origin token. The token
+  // protects requests from other origins and from the extension, where the
+  // secret is configured explicitly.
+  if (sameOrigin(req)) return true
   if (token) {
     const bearer = str(req.headers.authorization)
     if (bearer.startsWith('Bearer ') && bearer.slice(7).trim() === token) return true
@@ -257,11 +287,7 @@ function authorized(req, token) {
   const origin = req.headers.origin
   if (typeof origin !== 'string' || origin === '') return true // curl / local tooling
   if (origin.startsWith('chrome-extension://') || origin.startsWith('moz-extension://')) return true
-  try {
-    return new URL(origin).host === req.headers.host
-  } catch {
-    return false
-  }
+  return false
 }
 
 function newId() {
@@ -473,7 +499,7 @@ export function apply(ctx, config) {
                 return
               }
 
-              if (pathname !== NOTES_PATH && pathname !== WORKSPACES_PATH) {
+              if (pathname !== NOTES_PATH && pathname !== WORKSPACES_PATH && pathname !== CONFIG_PATH) {
                 sendJson(req, res, 404, { error: 'not found' })
                 return
               }
@@ -481,6 +507,21 @@ export function apply(ctx, config) {
               if (!authorized(req, cfg.token)) {
                 sendJson(req, res, 401, {
                   error: 'set the plugin token: send Authorization: Bearer <token> or x-annotate-token: <token>',
+                })
+                return
+              }
+
+              if (pathname === CONFIG_PATH) {
+                if ((req.method ?? 'GET').toUpperCase() !== 'GET') {
+                  sendJson(req, res, 405, { error: 'method not allowed' })
+                  return
+                }
+                sendJson(req, res, 200, {
+                  ok: true,
+                  version: VERSION,
+                  token: cfg.token,
+                  dir: cfg.dir,
+                  origin: `http://${req.headers.host}`,
                 })
                 return
               }

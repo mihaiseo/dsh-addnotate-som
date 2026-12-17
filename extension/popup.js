@@ -77,7 +77,13 @@ async function save() {
     return
   }
   if (!workspaceSelect.value) {
-    setStatus('Choose a workspace.', 'error')
+    await chrome.storage.sync.set({
+      base,
+      token: tokenInput.value,
+      workspace: '',
+      enabled: enabledInput.checked,
+    })
+    setStatus('Address saved. Choose a workspace to enable the annotate button.', 'ok')
     return
   }
   await chrome.storage.sync.set({
