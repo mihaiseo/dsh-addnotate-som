@@ -15,7 +15,7 @@ Annotate UI elements in a web app and deliver the notes to the DeepSeek Harness 
 Requires DSH `>=0.1.7-rc.1 <0.3.0-0`.
 
 ```sh
-dsh plugin --profile web add github:mihaiseo/dsh-addnotate-som#v1.1.1
+dsh plugin --profile web add github:mihaiseo/dsh-addnotate-som#v1.1.2
 ```
 
 Then restart DSH (or reload the profile) so the new loader row and the `annotations` tool are picked up. In a running Web GUI you can also check the row under **Plugins**.
@@ -65,7 +65,7 @@ Leave the tag in only while you want the button; it is plain JavaScript, no buil
 
 ## Use the Chrome extension
 
-1. Download `dsh-addnotate-som-chrome-1.1.1.zip` from the [Releases](https://github.com/mihaiseo/dsh-addnotate-som/releases) page and unzip it.
+1. Download `dsh-addnotate-som-chrome-1.1.2.zip` from the [Releases](https://github.com/mihaiseo/dsh-addnotate-som/releases) page and unzip it.
 2. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and pick the unzipped folder (the one containing `manifest.json`).
 3. Open the extension popup, set the **DSH address** (the URL where the DSH Web server is reachable from this PC, e.g. `http://127.0.0.1:3079`; the panel under DSH **Settings → Annotations** shows the right value), the token if the plugin has one, click **Load** to pick a workspace from the list, tick **Show the annotate button on pages**, and **Save**.
 4. Reload the page you want to annotate; the **✎** button appears bottom-right.

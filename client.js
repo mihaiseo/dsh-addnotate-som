@@ -231,8 +231,8 @@ window.__ModuleLoader__.load({
       }
 
       const origin = typeof window !== 'undefined' ? window.location.origin : ''
-      const installCommand = `dsh plugin --profile <profile> add github:mihaiseo/dsh-addnotate-som#v${config.version || '1.1.1'}`
-      const zipUrl = `https://github.com/mihaiseo/dsh-addnotate-som/releases/download/v${config.version || '1.1.1'}/dsh-addnotate-som-chrome-${config.version || '1.1.1'}.zip`
+      const installCommand = `dsh plugin --profile <profile> add github:mihaiseo/dsh-addnotate-som#v${config.version || '1.1.2'}`
+      const zipUrl = `https://github.com/mihaiseo/dsh-addnotate-som/releases/download/v${config.version || '1.1.2'}/dsh-addnotate-som-chrome-${config.version || '1.1.2'}.zip`
       const embed = `<script src="${origin}/dsh-addnotate-som/overlay.js"\n        data-workspace="${workspace || '/path/to/workspace'}"\n        data-token="${config.token || '<token>'}" defer></script>`
 
       return h(

@@ -48,7 +48,7 @@ const CONFIG_PATH = `${ROUTE_BASE}/api/config`
 const HEALTH_PATH = `${ROUTE_BASE}/api/health`
 const OVERLAY_FILE = fileURLToPath(new URL('./overlay/overlay.js', import.meta.url))
 
-const VERSION = '1.1.0'
+const VERSION = '1.1.2'
 const MAX_BODY_BYTES = 128 * 1024
 const DEFAULT_DIR = '.dsh/annotations'
 
