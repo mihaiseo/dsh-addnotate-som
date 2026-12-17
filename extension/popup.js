@@ -25,10 +25,10 @@ async function loadConfig() {
   return config
 }
 
-async function loadWorkspaces(preselect) {
+async function loadWorkspaces(preselect, quiet = false) {
   const base = baseInput.value.trim().replace(/\/+$/, '')
   if (!base) {
-    setStatus('Enter the DSH server URL first.', 'error')
+    if (!quiet) setStatus('Enter the DSH server URL first.', 'error')
     return
   }
   setStatus('Loading workspaces…')
@@ -94,5 +94,5 @@ $('save').addEventListener('click', save)
 
 void (async () => {
   const config = await loadConfig()
-  await loadWorkspaces(config.workspace)
+  await loadWorkspaces(config.workspace, true)
 })()

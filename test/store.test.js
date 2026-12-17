@@ -117,5 +117,5 @@ test('overlay points at the plugin endpoint and supports the extension transport
   const source = await readFile(new URL('../overlay/overlay.js', import.meta.url), 'utf8')
   assert.ok(source.includes('/dsh-addnotate-som/api/notes'))
   assert.ok(source.includes('__ADDNOTATE_TRANSPORT__'))
-  assert.ok(source.includes('x-addnotate-workspace'))
+  assert.ok(source.includes('encodeURIComponent(WORKSPACE)'))
 })

@@ -833,8 +833,17 @@
   function headers() {
     var out = { "content-type": "application/json" };
     if (TOKEN) out[TOKEN_HEADER] = TOKEN;
-    if (WORKSPACE) out["x-addnotate-workspace"] = WORKSPACE;
     return out;
+  }
+
+  /*
+   * Workspace-ul călătorește ca parametru de query, nu ca antet: drumurile pot
+   * conține diacritice sau spații (mai ales pe Windows), iar un antet HTTP
+   * acceptă doar ASCII. Encodarea URL-ului rezolvă ambele.
+   */
+  function apiUrl(url) {
+    if (!WORKSPACE) return url;
+    return url + (url.indexOf("?") === -1 ? "?" : "&") + "workspace=" + encodeURIComponent(WORKSPACE);
   }
 
   /*
@@ -871,7 +880,7 @@
   }
 
   function refresh() {
-    return api("GET", ENDPOINT)
+    return api("GET", apiUrl(ENDPOINT))
       .then(function (result) {
         if (!result.ok) throw failure(result);
         var body = result.body || {};
@@ -894,7 +903,7 @@
   function mutate(patch, done) {
     if (state.busy) return;
     state.busy = true;
-    api("PATCH", ENDPOINT, patch)
+    api("PATCH", apiUrl(ENDPOINT), patch)
       .then(function (result) {
         if (!result.ok) throw failure(result);
         state.busy = false;
@@ -916,7 +925,7 @@
     if (state.busy) return;
     if (!window.confirm("Ștergi adnotarea „" + note.note + "”?")) return;
     state.busy = true;
-    api("DELETE", ENDPOINT + "?id=" + encodeURIComponent(note.id))
+    api("DELETE", apiUrl(ENDPOINT + "?id=" + encodeURIComponent(note.id)))
       .then(function (result) {
         if (!result.ok) throw failure(result);
         state.busy = false;
@@ -932,7 +941,7 @@
 
   function submit(payload) {
     toast("Se trimite…");
-    api("POST", ENDPOINT, payload)
+    api("POST", apiUrl(ENDPOINT), payload)
       .then(function (result) {
         if (!result.ok) {
           toast("Refuzat: " + (result.body && result.body.error ? result.body.error : "necunoscut"));
