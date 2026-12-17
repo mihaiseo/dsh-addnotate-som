@@ -1,0 +1,65 @@
+{
+  "name": "dsh-addnotate-som",
+  "version": "1.0.0",
+  "description": "UI annotations for DeepSeek Harness workspaces: a floating annotate overlay for your web app, a workspace-scoped collector and an agent tool that reads and resolves the notes.",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "annotations",
+    "feedback",
+    "overlay",
+    "chrome-extension"
+  ],
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./overlay.js": "./overlay/overlay.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "overlay",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "extension:build": "node scripts/build-extension.mjs",
+    "extension:zip": "node scripts/build-extension.mjs --zip"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.1.7-rc.1 <0.3.0-0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": ">=0.1.7-rc.1 <0.3.0-0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-tools": {
+      "optional": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mihaiseo/dsh-addnotate-som.git"
+  },
+  "homepage": "https://github.com/mihaiseo/dsh-addnotate-som#readme",
+  "bugs": {
+    "url": "https://github.com/mihaiseo/dsh-addnotate-som/issues"
+  },
+  "license": "MIT"
+}

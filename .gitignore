@@ -1,0 +1,5 @@
+.test-token
+*.log
+node_modules/
+dist/
+*.tgz

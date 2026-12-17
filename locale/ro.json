@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Adnotări pe interfață",
+    "description": "Îți lasă să marchezi elemente din aplicația ta web și trimite notițele în workspace-ul curent pentru agent, cu unealta `annotations` și un overlay în browser.",
+    "detail": "docs/DETAIL.md"
+  }
+}

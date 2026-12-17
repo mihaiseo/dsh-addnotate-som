@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DSH Addnotate</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <img src="icons/icon32.png" alt="" width="20" height="20" />
+      <h1>DSH Addnotate</h1>
+    </header>
+
+    <label for="base">DSH server URL</label>
+    <input id="base" type="url" placeholder="http://127.0.0.1:3079" spellcheck="false" autocomplete="off" />
+
+    <label for="token">Token <span class="hint">(leave empty if the plugin has none)</span></label>
+    <input id="token" type="password" placeholder="optional" spellcheck="false" autocomplete="off" />
+
+    <label for="workspace">Workspace</label>
+    <div class="row">
+      <select id="workspace">
+        <option value="">— load workspaces —</option>
+      </select>
+      <button id="refresh" type="button" title="Reload the workspace list">Load</button>
+    </div>
+
+    <label class="check">
+      <input id="enabled" type="checkbox" />
+      <span>Show the annotate button on pages</span>
+    </label>
+
+    <button id="save" type="button" class="primary">Save</button>
+    <p id="status" role="status" aria-live="polite"></p>
+    <p class="note">
+      After saving, reload the page you want to annotate. The ✎ button appears in
+      the bottom-right corner. Notes go to the selected workspace, where the
+      agent reads them with the <code>annotations</code> tool.
+    </p>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

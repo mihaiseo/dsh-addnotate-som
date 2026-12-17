@@ -1,0 +1,20 @@
+# dsh-addnotate-som bundle patch.
+#
+# One row: the package main (index.js) is the host plugin. It registers the
+# /dsh-addnotate-som routes (overlay script + notes API), the `annotations`
+# tool, and a system-prompt section that points the agent at the queue.
+#
+# `token`: optional shared secret. When set, every API request must carry it
+# (`Authorization: Bearer <token>` or `x-annotate-token`). Leave empty when the
+# DSH web server is reachable only from localhost; set it when you expose the
+# server through a reverse proxy or tunnel and the overlay/extension connects
+# from another origin. The env var DSH_ADDNOTATE_TOKEN overrides this value.
+#
+# `dir`: where notes are stored inside each workspace. Relative to the workspace
+# root and never allowed to escape it.
+- insert:
+    - id: addnotate-som
+      name: 'dsh-addnotate-som'
+      config:
+        token: ''
+        dir: '.dsh/annotations'

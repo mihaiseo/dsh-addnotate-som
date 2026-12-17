@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Annotate overlay",
+    "description": "Lets you mark elements in your web app and delivers the notes to the current workspace for the agent, with an `annotations` tool and a browser overlay.",
+    "detail": "docs/DETAIL.md"
+  }
+}
